@@ -32,7 +32,7 @@ export default defineConfig({
           runtimeCaching: [
             {
               urlPattern: ({ request, url }) =>
-                request.mode === "navigate" && !url.pathname.startsWith("/~oauth"),
+                request.mode === "navigate" && !url.pathname.startsWith("/~oauth") && !/\.mp4$/i.test(url.pathname),
               handler: "NetworkFirst",
               options: { cacheName: "pages", networkTimeoutSeconds: 3 },
             },
