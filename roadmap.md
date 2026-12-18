@@ -14,3 +14,4 @@
 - [ ] Add the secure AI Gateway control-plan generator, preview and explicit apply flow; fix plan validation TypeScript errors and remove dashboard-button blur.
 - [ ] Fix remaining TypeScript/build errors and verify the planner integration.
 - [ ] Integrate the supplied Smart City open-world game and launch video into an in-app experience page.
+- [x] Add the exact TATTS Smart City MP4 as a same-origin dashboard launch-film dialog with download, close-to-stop behavior, and no service-worker precache; verified checksum, byte ranges, desktop/mobile playback and download, 74 tests, and build.

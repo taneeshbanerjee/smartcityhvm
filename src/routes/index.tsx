@@ -15,6 +15,7 @@ import { Button } from "@/components/ui/button";
 import { SmartCityMedia } from "@/components/smart-city-media";
 import { AIControlPlanPanel } from "@/components/ai-control-plan-panel";
 import { PartyModePanel } from "@/components/party-mode-panel";
+import { LaunchFilmDialog } from "@/components/launch-film-dialog";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -343,6 +344,7 @@ function Index() {
               className="h-10 rounded-full border border-primary-foreground/20 bg-primary-foreground/12 px-4 text-primary-foreground backdrop-blur-xl hover:bg-primary-foreground/25 hover:text-primary-foreground">
               <Maximize />Full screen
             </Button>
+            <LaunchFilmDialog />
           </div>
           {!bleOk && (
             <p className="mt-3 rounded-xl bg-destructive/25 px-3 py-2 text-sm">
