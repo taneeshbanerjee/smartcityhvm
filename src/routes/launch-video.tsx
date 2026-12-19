@@ -8,18 +8,18 @@ const VIDEOS = [
   {
     id: "1min",
     title: "Launch video · 1 minute",
-    src: "/launch-video/Smart_City_Launch.mp4",
+    src: "/Team-TATTS-1min.mp4",
     poster: "/launch-video/poster.jpg",
-    fileName: "Smart_City_Launch_Video_1_minute.mp4",
-    downloadLabel: "Download",
+    fileName: "Team-TATTS-1min.mp4",
+    downloadLabel: "Download MP4 · 27.90 MB",
   },
   {
     id: "exhibition",
     title: "TATTS Exhibition Film · 3 minutes",
-    src: "/TATTS-Exhibition-3min.mp4",
+    src: "/Team-TATTS-3min.mp4",
     poster: exhibitionPoster.url,
-    fileName: "TATTS-Exhibition-3min.mp4",
-    downloadLabel: "Download MP4 · 29.41 MB",
+    fileName: "Team-TATTS-3min.mp4",
+    downloadLabel: "Download MP4 · 29.61 MB",
   },
 ] as const;
 

@@ -12,11 +12,12 @@ afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 const Page = Route.options.component as ComponentType;
 
 describe("Launch films", () => {
-  it("keeps the original first film and replaces only the second with the exhibition file", () => {
+  it("uses the revised Team TATTS sources and downloads for both films", () => {
     render(<Page />);
-    expect(screen.getByLabelText("Launch video · 1 minute", { selector: "video" })).toHaveAttribute("src", "/launch-video/Smart_City_Launch.mp4");
-    expect(screen.getByLabelText("TATTS Exhibition Film · 3 minutes", { selector: "video" })).toHaveAttribute("src", "/TATTS-Exhibition-3min.mp4");
-    expect(screen.getByRole("link", { name: "Download MP4 · 29.41 MB" })).toHaveAttribute("download", "TATTS-Exhibition-3min.mp4");
+    expect(screen.getByLabelText("Launch video · 1 minute", { selector: "video" })).toHaveAttribute("src", "/Team-TATTS-1min.mp4");
+    expect(screen.getByLabelText("TATTS Exhibition Film · 3 minutes", { selector: "video" })).toHaveAttribute("src", "/Team-TATTS-3min.mp4");
+    expect(screen.getByRole("link", { name: "Download MP4 · 27.90 MB" })).toHaveAttribute("download", "Team-TATTS-1min.mp4");
+    expect(screen.getByRole("link", { name: "Download MP4 · 29.61 MB" })).toHaveAttribute("download", "Team-TATTS-3min.mp4");
   });
 
   it("pauses the other film in either direction when a player starts", () => {
