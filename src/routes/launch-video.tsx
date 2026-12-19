@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, Download } from "lucide-react";
-import exhibitionPoster from "@/assets/tatts-exhibition-poster-6s.jpg.asset.json";
+import exhibitionPoster from "@/assets/tatts-exhibition-poster-12.5s.jpg.asset.json";
 import { Button } from "@/components/ui/button";
 
 const VIDEOS = [
@@ -15,11 +15,11 @@ const VIDEOS = [
   },
   {
     id: "exhibition",
-    title: "TATTS Exhibition Film · 1 minute",
-    src: "/TATTS-Exhibition-1080p.mp4",
+    title: "TATTS Exhibition Film · 3 minutes",
+    src: "/TATTS-Exhibition-3min.mp4",
     poster: exhibitionPoster.url,
-    fileName: "TATTS-Exhibition-1080p.mp4",
-    downloadLabel: "Download MP4 · 19.69 MB",
+    fileName: "TATTS-Exhibition-3min.mp4",
+    downloadLabel: "Download MP4 · 29.41 MB",
   },
 ] as const;
 
@@ -27,9 +27,9 @@ export const Route = createFileRoute("/launch-video")({
   head: () => ({
     meta: [
       { title: "Smart City Launch Videos — SmartCity Control" },
-      { name: "description", content: "Watch the original Hariyana Vidya Mandir 1-minute Smart City launch film and the new 1-minute TATTS Exhibition Film with revised music in full HD." },
+      { name: "description", content: "Watch the original Hariyana Vidya Mandir 1-minute Smart City launch video and the 3-minute TATTS Exhibition Film in full HD." },
       { property: "og:title", content: "Smart City Launch Videos" },
-      { property: "og:description", content: "The original Smart City launch film and the new TATTS Exhibition Film, each 1 minute in full HD." },
+      { property: "og:description", content: "The original 1-minute Smart City launch video and the 3-minute TATTS Exhibition Film in full HD." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
