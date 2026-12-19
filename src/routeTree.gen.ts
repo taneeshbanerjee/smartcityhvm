@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as TATTSExhibition1080pDotmp4RouteImport } from './routes/TATTS-Exhibition-1080p[.]mp4'
+import { Route as TATTSExhibition3minDotmp4RouteImport } from './routes/TATTS-Exhibition-3min[.]mp4'
 import { Route as TATTSSmartCity1080pDotmp4RouteImport } from './routes/TATTS-Smart-City-1080p[.]mp4'
 import { Route as CircuitDiagramRouteImport } from './routes/circuit-diagram'
 import { Route as Esp32CodeRouteImport } from './routes/esp32-code'
@@ -30,6 +31,12 @@ const TATTSExhibition1080pDotmp4Route =
   TATTSExhibition1080pDotmp4RouteImport.update({
     id: '/TATTS-Exhibition-1080p.mp4',
     path: '/TATTS-Exhibition-1080p.mp4',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const TATTSExhibition3minDotmp4Route =
+  TATTSExhibition3minDotmp4RouteImport.update({
+    id: '/TATTS-Exhibition-3min.mp4',
+    path: '/TATTS-Exhibition-3min.mp4',
     getParentRoute: () => rootRouteImport,
   } as any)
 const TATTSSmartCity1080pDotmp4Route =
@@ -82,6 +89,7 @@ const VoiceAgentRoute = VoiceAgentRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/TATTS-Exhibition-1080p.mp4': typeof TATTSExhibition1080pDotmp4Route
+  '/TATTS-Exhibition-3min.mp4': typeof TATTSExhibition3minDotmp4Route
   '/TATTS-Smart-City-1080p.mp4': typeof TATTSSmartCity1080pDotmp4Route
   '/circuit-diagram': typeof CircuitDiagramRoute
   '/esp32-code': typeof Esp32CodeRoute
@@ -95,6 +103,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/TATTS-Exhibition-1080p.mp4': typeof TATTSExhibition1080pDotmp4Route
+  '/TATTS-Exhibition-3min.mp4': typeof TATTSExhibition3minDotmp4Route
   '/TATTS-Smart-City-1080p.mp4': typeof TATTSSmartCity1080pDotmp4Route
   '/circuit-diagram': typeof CircuitDiagramRoute
   '/esp32-code': typeof Esp32CodeRoute
@@ -109,6 +118,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/TATTS-Exhibition-1080p.mp4': typeof TATTSExhibition1080pDotmp4Route
+  '/TATTS-Exhibition-3min.mp4': typeof TATTSExhibition3minDotmp4Route
   '/TATTS-Smart-City-1080p.mp4': typeof TATTSSmartCity1080pDotmp4Route
   '/circuit-diagram': typeof CircuitDiagramRoute
   '/esp32-code': typeof Esp32CodeRoute
@@ -124,6 +134,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/TATTS-Exhibition-1080p.mp4'
+    | '/TATTS-Exhibition-3min.mp4'
     | '/TATTS-Smart-City-1080p.mp4'
     | '/circuit-diagram'
     | '/esp32-code'
@@ -137,6 +148,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/TATTS-Exhibition-1080p.mp4'
+    | '/TATTS-Exhibition-3min.mp4'
     | '/TATTS-Smart-City-1080p.mp4'
     | '/circuit-diagram'
     | '/esp32-code'
@@ -150,6 +162,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/TATTS-Exhibition-1080p.mp4'
+    | '/TATTS-Exhibition-3min.mp4'
     | '/TATTS-Smart-City-1080p.mp4'
     | '/circuit-diagram'
     | '/esp32-code'
@@ -164,6 +177,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   TATTSExhibition1080pDotmp4Route: typeof TATTSExhibition1080pDotmp4Route
+  TATTSExhibition3minDotmp4Route: typeof TATTSExhibition3minDotmp4Route
   TATTSSmartCity1080pDotmp4Route: typeof TATTSSmartCity1080pDotmp4Route
   CircuitDiagramRoute: typeof CircuitDiagramRoute
   Esp32CodeRoute: typeof Esp32CodeRoute
@@ -189,6 +203,13 @@ declare module '@tanstack/react-router' {
       path: '/TATTS-Exhibition-1080p.mp4'
       fullPath: '/TATTS-Exhibition-1080p.mp4'
       preLoaderRoute: typeof TATTSExhibition1080pDotmp4RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/TATTS-Exhibition-3min.mp4': {
+      id: '/TATTS-Exhibition-3min.mp4'
+      path: '/TATTS-Exhibition-3min.mp4'
+      fullPath: '/TATTS-Exhibition-3min.mp4'
+      preLoaderRoute: typeof TATTSExhibition3minDotmp4RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/TATTS-Smart-City-1080p.mp4': {
@@ -260,6 +281,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   TATTSExhibition1080pDotmp4Route: TATTSExhibition1080pDotmp4Route,
+  TATTSExhibition3minDotmp4Route: TATTSExhibition3minDotmp4Route,
   TATTSSmartCity1080pDotmp4Route: TATTSSmartCity1080pDotmp4Route,
   CircuitDiagramRoute: CircuitDiagramRoute,
   Esp32CodeRoute: Esp32CodeRoute,
