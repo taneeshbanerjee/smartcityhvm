@@ -1,25 +1,23 @@
 import { useRef } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, Download } from "lucide-react";
-import exhibitionPoster from "@/assets/tatts-exhibition-poster-12.5s.jpg.asset.json";
+import launchVideo30s from "@/assets/smart-city-launch.mp4.asset.json";
 import { Button } from "@/components/ui/button";
 
 const VIDEOS = [
   {
     id: "1min",
     title: "Launch video · 1 minute",
-    src: "/Team-TATTS-1min.mp4",
+    src: "/launch-video/Smart_City_Launch.mp4",
     poster: "/launch-video/poster.jpg",
-    fileName: "Team-TATTS-1min.mp4",
-    downloadLabel: "Download MP4 · 27.90 MB",
+    fileName: "Smart_City_Launch_Video_1_minute.mp4",
   },
   {
-    id: "exhibition",
-    title: "TATTS Exhibition Film · 3 minutes",
-    src: "/Team-TATTS-3min.mp4",
-    poster: exhibitionPoster.url,
-    fileName: "Team-TATTS-3min.mp4",
-    downloadLabel: "Download MP4 · 29.61 MB",
+    id: "30s",
+    title: "Launch video · 30 seconds",
+    src: launchVideo30s.url,
+    poster: "/launch-video/poster-30s.jpg",
+    fileName: "Smart_City_Launch_Video_30_seconds.mp4",
   },
 ] as const;
 
@@ -27,9 +25,9 @@ export const Route = createFileRoute("/launch-video")({
   head: () => ({
     meta: [
       { title: "Smart City Launch Videos — SmartCity Control" },
-      { name: "description", content: "Watch the original Hariyana Vidya Mandir 1-minute Smart City launch video and the 3-minute TATTS Exhibition Film in full HD." },
+      { name: "description", content: "Watch the Hariyana Vidya Mandir Smart City launch videos in full HD: the 1-minute and 30-second edits." },
       { property: "og:title", content: "Smart City Launch Videos" },
-      { property: "og:description", content: "The original 1-minute Smart City launch video and the 3-minute TATTS Exhibition Film in full HD." },
+      { property: "og:description", content: "The 1-minute and 30-second Smart City launch videos." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -61,21 +59,20 @@ function LaunchVideoPage() {
   );
 }
 
-function VideoCard({ title, src, poster, fileName, downloadLabel, register, onPlay }: {
+function VideoCard({ title, src, poster, fileName, register, onPlay }: {
   title: string;
   src: string;
   poster: string;
   fileName: string;
-  downloadLabel: string;
   register: (el: HTMLVideoElement | null) => void;
   onPlay: () => void;
 }) {
   return (
     <figure className="space-y-2">
-      <figcaption className="flex flex-wrap items-center justify-between gap-3">
+      <figcaption className="flex items-center justify-between gap-3">
         <h2 className="font-display text-lg font-semibold">{title}</h2>
         <Button variant="outline" size="sm" asChild>
-          <a href={src} download={fileName} aria-label={downloadLabel === "Download" ? `Download ${title}` : downloadLabel}><Download /> {downloadLabel}</a>
+          <a href={src} download={fileName} aria-label={`Download ${title}`}><Download /> Download</a>
         </Button>
       </figcaption>
       <div className="overflow-hidden rounded-xl bg-black">
@@ -84,12 +81,11 @@ function VideoCard({ title, src, poster, fileName, downloadLabel, register, onPl
           className="aspect-video w-full"
           src={src}
           poster={poster}
-          preload="none"
+          preload="metadata"
           controls
-          playsInline
           aria-label={title}
           onPlay={onPlay}
-        >Your browser does not support this video. Use the download link to watch it.</video>
+        />
       </div>
     </figure>
   );
