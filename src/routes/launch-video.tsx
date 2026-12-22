@@ -8,16 +8,16 @@ const VIDEOS = [
   {
     id: "1min",
     title: "Launch video · 1 minute",
-    src: "/launch-video/Smart_City_Launch.mp4",
+    src: "/Team-TATTSA-1min.mp4",
     poster: "/launch-video/poster.jpg",
-    fileName: "Smart_City_Launch_Video_1_minute.mp4",
+    fileName: "Team-TATTSA-1min.mp4",
   },
   {
     id: "30s",
     title: "Launch video · 3 minutes",
-    src: "/Smart-City-STATTA-3min.mp4",
+    src: "/Team-TATTSA-3min.mp4",
     poster: launchVideoPoster.url,
-    fileName: "Smart-City-STATTA-3min.mp4",
+    fileName: "Team-TATTSA-3min.mp4",
   },
 ] as const;
 
