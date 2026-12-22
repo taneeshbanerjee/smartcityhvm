@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as SmartCitySTATTA3minDotmp4RouteImport } from './routes/Smart-City-STATTA-3min[.]mp4'
 import { Route as CircuitDiagramRouteImport } from './routes/circuit-diagram'
 import { Route as Esp32CodeRouteImport } from './routes/esp32-code'
 import { Route as GameRouteImport } from './routes/game'
@@ -24,6 +25,12 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SmartCitySTATTA3minDotmp4Route =
+  SmartCitySTATTA3minDotmp4RouteImport.update({
+    id: '/Smart-City-STATTA-3min.mp4',
+    path: '/Smart-City-STATTA-3min.mp4',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const CircuitDiagramRoute = CircuitDiagramRouteImport.update({
   id: '/circuit-diagram',
   path: '/circuit-diagram',
@@ -67,6 +74,7 @@ const VoiceAgentRoute = VoiceAgentRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/Smart-City-STATTA-3min.mp4': typeof SmartCitySTATTA3minDotmp4Route
   '/circuit-diagram': typeof CircuitDiagramRoute
   '/esp32-code': typeof Esp32CodeRoute
   '/game': typeof GameRoute
@@ -78,6 +86,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/Smart-City-STATTA-3min.mp4': typeof SmartCitySTATTA3minDotmp4Route
   '/circuit-diagram': typeof CircuitDiagramRoute
   '/esp32-code': typeof Esp32CodeRoute
   '/game': typeof GameRoute
@@ -90,6 +99,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/Smart-City-STATTA-3min.mp4': typeof SmartCitySTATTA3minDotmp4Route
   '/circuit-diagram': typeof CircuitDiagramRoute
   '/esp32-code': typeof Esp32CodeRoute
   '/game': typeof GameRoute
@@ -103,6 +113,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/Smart-City-STATTA-3min.mp4'
     | '/circuit-diagram'
     | '/esp32-code'
     | '/game'
@@ -114,6 +125,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/Smart-City-STATTA-3min.mp4'
     | '/circuit-diagram'
     | '/esp32-code'
     | '/game'
@@ -125,6 +137,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/Smart-City-STATTA-3min.mp4'
     | '/circuit-diagram'
     | '/esp32-code'
     | '/game'
@@ -137,6 +150,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  SmartCitySTATTA3minDotmp4Route: typeof SmartCitySTATTA3minDotmp4Route
   CircuitDiagramRoute: typeof CircuitDiagramRoute
   Esp32CodeRoute: typeof Esp32CodeRoute
   GameRoute: typeof GameRoute
@@ -154,6 +168,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/Smart-City-STATTA-3min.mp4': {
+      id: '/Smart-City-STATTA-3min.mp4'
+      path: '/Smart-City-STATTA-3min.mp4'
+      fullPath: '/Smart-City-STATTA-3min.mp4'
+      preLoaderRoute: typeof SmartCitySTATTA3minDotmp4RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/circuit-diagram': {
@@ -217,6 +238,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  SmartCitySTATTA3minDotmp4Route: SmartCitySTATTA3minDotmp4Route,
   CircuitDiagramRoute: CircuitDiagramRoute,
   Esp32CodeRoute: Esp32CodeRoute,
   GameRoute: GameRoute,

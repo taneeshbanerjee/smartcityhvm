@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, Download } from "lucide-react";
-import launchVideo30s from "@/assets/smart-city-launch.mp4.asset.json";
+import launchVideoPoster from "@/assets/smart-city-statta-poster-12.5s.jpg.asset.json";
 import { Button } from "@/components/ui/button";
 
 const VIDEOS = [
@@ -14,10 +14,10 @@ const VIDEOS = [
   },
   {
     id: "30s",
-    title: "Launch video · 30 seconds",
-    src: launchVideo30s.url,
-    poster: "/launch-video/poster-30s.jpg",
-    fileName: "Smart_City_Launch_Video_30_seconds.mp4",
+    title: "Launch video · 3 minutes",
+    src: "/Smart-City-STATTA-3min.mp4",
+    poster: launchVideoPoster.url,
+    fileName: "Smart-City-STATTA-3min.mp4",
   },
 ] as const;
 
@@ -25,9 +25,9 @@ export const Route = createFileRoute("/launch-video")({
   head: () => ({
     meta: [
       { title: "Smart City Launch Videos — SmartCity Control" },
-      { name: "description", content: "Watch the Hariyana Vidya Mandir Smart City launch videos in full HD: the 1-minute and 30-second edits." },
+      { name: "description", content: "Watch the Hariyana Vidya Mandir Smart City launch videos in full HD: the 1-minute and 3-minute edits." },
       { property: "og:title", content: "Smart City Launch Videos" },
-      { property: "og:description", content: "The 1-minute and 30-second Smart City launch videos." },
+      { property: "og:description", content: "The 1-minute and 3-minute Smart City launch videos." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
